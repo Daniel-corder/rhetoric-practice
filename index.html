@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="英语修辞格连线练习，配对例文、英文术语和中文名称。" />
+    <meta name="description" content="英语修辞格逐题练习，根据例文选择英文术语和中文名称。" />
     <meta name="theme-color" content="#f1f5e8" />
     <title>英语修辞格练习 · 高级翻译课程专用</title>
     <style>
@@ -243,7 +243,7 @@ button.secondary:hover {
 
 button:focus-visible,
 select:focus-visible,
-.card:focus-visible {
+.question-example:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -350,7 +350,7 @@ select:focus-visible,
 }
 
 #resultHeading,
-#mobileHeading {
+#questionHeading {
   scroll-margin-top: 100px;
 }
 
@@ -454,17 +454,17 @@ mark {
   cursor: default;
 }
 
-.mobile-feedback {
+.question-feedback {
   line-height: 1.5;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-.mobile-feedback[data-tone="wrong"] {
+.question-feedback[data-tone="wrong"] {
   color: var(--danger);
 }
 
-.mobile-feedback[data-tone="correct"] {
+.question-feedback[data-tone="correct"] {
   color: var(--success);
 }
 
@@ -502,157 +502,41 @@ mark {
   transition: width 180ms ease;
 }
 
-.board {
-  position: relative;
+.question-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2.1fr) repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
+  gap: 16px;
 }
 
-.mobile-game {
-  display: none;
-}
-
-.line-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.column {
-  position: relative;
-  z-index: 2;
+.question-reading,
+.answer-area {
   min-width: 0;
-}
-
-.column h2 {
-  height: 30px;
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--orchard-line);
-  color: var(--leaf);
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.column h2::before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 7px;
-  margin-inline-end: 7px;
-  border-radius: 85% 18%;
-  background: var(--leaf);
-  transform: rotate(-20deg);
-}
-
-.cards {
   display: grid;
-  grid-auto-rows: 112px;
+  align-content: start;
   gap: 10px;
 }
 
-.card {
-  position: relative;
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: none;
-  cursor: pointer;
-  overflow-wrap: anywhere;
-  text-align: left;
-  transition:
-    border-color 140ms ease,
-    background 140ms ease,
-    box-shadow 140ms ease,
-    transform 140ms ease;
+.answer-area {
+  padding-block: 12px;
+  border-top: 1px solid var(--orchard-line);
 }
 
-.card:not(:disabled):hover {
-  border-color: var(--accent);
-  background: var(--surface-soft);
-  box-shadow: var(--shadow-soft);
+@media (min-width: 801px) {
+  .question-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .answer-area {
+    padding: 0 0 0 20px;
+    border-top: 0;
+    border-inline-start: 1px solid var(--orchard-line);
+  }
 }
 
-.card.selected {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  box-shadow: inset 0 0 0 1px var(--accent);
-}
-
-.card.linked {
-  background: var(--success-soft);
-  border-color: var(--border);
-}
-
-.card.linked.selected {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.card.complete {
-  cursor: default;
-  background: var(--success-soft);
-  border-color: var(--success);
-}
-
-.card.wrong {
-  background: var(--danger-soft);
-  border-color: var(--danger);
-  animation: shake 220ms ease;
-}
-
-.term-card {
-  display: flex;
-  min-height: 0;
-  align-items: center;
-  padding: 12px 16px;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.42;
-}
-
-.example-card {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  min-height: 0;
-  padding: 12px 14px;
-}
-
-.example-text {
-  font-weight: 400;
-  overflow: auto;
-  padding-right: 8px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font-family: var(--font-example);
-  font-size: 15px;
-  line-height: 1.62;
-}
-
-.example-text::-webkit-scrollbar {
-  width: 8px;
-}
-
-.example-text::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 999px;
-}
-
-.mobile-panel {
-  display: grid;
-  gap: 16px;
-  padding: 16px;
-}
-
-.mobile-meta {
+.question-meta {
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--orchard-line);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -662,20 +546,20 @@ mark {
   font-weight: 800;
 }
 
-#mobilePhaseText {
+#questionPhaseText {
   padding: 3px 8px;
   border-radius: 6px;
   background: var(--orchard);
   color: var(--success);
 }
 
-#mobileHeading {
+#questionHeading {
   color: var(--text);
   font-size: 19px;
 }
 
-.mobile-example {
-  max-height: 212px;
+.question-example {
+  max-height: min(56vh, 560px);
   overflow: auto;
   padding: 14px;
   background: var(--surface);
@@ -688,18 +572,18 @@ mark {
   overflow-wrap: anywhere;
 }
 
-.mobile-choice-heading {
-  color: var(--muted);
-  font-size: 14px;
+.question-choice-heading {
+  color: var(--text);
+  font-size: 19px;
   font-weight: 800;
 }
 
-.mobile-options {
+.question-options {
   display: grid;
   gap: 10px;
 }
 
-.mobile-option {
+.answer-option {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
   gap: 10px;
@@ -713,6 +597,7 @@ mark {
   line-height: 1.35;
   overflow-wrap: anywhere;
   text-align: left;
+  font-weight: 650;
   box-shadow: none;
 }
 
@@ -725,36 +610,40 @@ mark {
   padding-top: 4px;
 }
 
-.mobile-option.correct .choice-letter {
+.answer-option.correct .choice-letter {
   --fruit-color: var(--success);
   color: var(--accent-ink);
 }
 
-.mobile-option.wrong .choice-letter {
+.answer-option.wrong .choice-letter {
   --fruit-color: var(--danger);
   color: var(--accent-ink);
 }
 
-.mobile-option:hover {
+.answer-option:hover {
   background: var(--surface-soft);
   border-color: var(--accent);
 }
 
-.mobile-option.correct {
+.answer-option.correct {
   background: var(--success-soft);
   border-color: var(--success);
   color: var(--text);
 }
 
-.mobile-option.wrong {
+.answer-option.wrong {
   background: var(--danger-soft);
   border-color: var(--danger);
   color: var(--text);
   animation: shake 220ms ease;
 }
 
+#questionNextBtn {
+  min-height: 48px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .card, .mobile-option, .controls button, .progress span {
+  .answer-option, .controls button, .progress span {
     animation: none;
     transition: none;
   }
@@ -940,21 +829,8 @@ mark {
     font-size: 14px;
   }
 
-  .board {
-    display: none;
-  }
-
-  .mobile-game {
-    display: block;
-  }
-
-  .mobile-panel {
-    gap: 10px;
-    padding: 0;
-  }
-
-  .mobile-example {
-    max-height: min(32vh, 244px);
+  .question-example {
+    max-height: min(42vh, 320px);
   }
 
 }
@@ -1012,21 +888,25 @@ mark {
 
       <div class="practice-main">
       <section class="statusbar" aria-live="polite">
-        <span id="hintText">先选左侧例文。</span>
+        <span id="hintText">先选英文修辞格。</span>
       </section>
 
-      <section class="mobile-game" id="mobileGame" aria-labelledby="mobileHeading">
-        <div class="mobile-panel">
-          <div class="mobile-meta">
-            <span id="mobileStepText">第 1 / 6 题</span>
-            <span id="mobilePhaseText">选择英文</span>
+      <section class="question-game" id="questionGame" aria-labelledby="questionHeading" hidden>
+        <div class="question-meta">
+          <span id="questionStepText">第 1 / 6 题</span>
+          <span id="questionPhaseText">选择英文</span>
+        </div>
+        <div class="question-layout">
+          <div class="question-reading">
+            <h2 id="questionHeading" tabindex="-1">原文节选</h2>
+            <div class="question-example" id="questionExample" lang="en" tabindex="0"></div>
           </div>
-          <h2 id="mobileHeading" tabindex="-1">原文节选</h2>
-          <div class="mobile-example" id="mobileExample" lang="en"></div>
-          <div class="mobile-choice-heading" id="mobileChoiceHeading">选择英文修辞格</div>
-          <div class="mobile-options" id="mobileOptions"></div>
-          <p class="mobile-feedback" id="mobileFeedback" role="status" hidden></p>
-          <button id="mobileNextBtn" type="button" hidden>下一题</button>
+          <div class="answer-area">
+            <h2 class="question-choice-heading" id="questionChoiceHeading">选择英文修辞格</h2>
+            <div class="question-options" id="questionOptions" role="group" aria-labelledby="questionChoiceHeading"></div>
+            <p class="question-feedback" id="questionFeedback" role="status" hidden></p>
+            <button id="questionNextBtn" type="button" aria-keyshortcuts="Enter" hidden>下一题</button>
+          </div>
         </div>
       </section>
 
@@ -1042,24 +922,6 @@ mark {
         </div>
       </section>
 
-      <section class="board" id="board" aria-describedby="hintText">
-        <svg id="lineLayer" class="line-layer" aria-hidden="true"></svg>
-
-        <section class="column" aria-labelledby="exampleHeading">
-          <h2 id="exampleHeading">例文原文</h2>
-          <div class="cards" id="exampleList"></div>
-        </section>
-
-        <section class="column" aria-labelledby="englishHeading">
-          <h2 id="englishHeading">英文修辞格</h2>
-          <div class="cards" id="englishList"></div>
-        </section>
-
-        <section class="column" aria-labelledby="chineseHeading">
-          <h2 id="chineseHeading">中文修辞格</h2>
-          <div class="cards" id="chineseList"></div>
-        </section>
-      </section>
       </div>
       </div>
     </main>
@@ -1431,33 +1293,19 @@ window.RHETORIC_CUES = {
     </script>
     <script>
 const ROUND_DEFAULT = 6;
-const MOBILE_GAME_QUERY = "(max-width: 800px)";
-const MOBILE_OPTION_COUNT = 4;
+const OPTION_COUNT = 4;
 const MAX_HARVEST_APPLES = 12;
 const MISTAKE_BOOK_KEY = "rhetoric-mistake-book-v1";
-const columnOrder = ["example", "english", "chinese"];
-const adjacentPairs = new Set(["example:english", "english:chinese"]);
-const columnNames = {
-  example: "例文原文",
-  english: "英文修辞格",
-  chinese: "中文修辞格",
-};
-
 const els = {
-  board: document.querySelector("#board"),
-  lineLayer: document.querySelector("#lineLayer"),
-  exampleList: document.querySelector("#exampleList"),
-  englishList: document.querySelector("#englishList"),
-  chineseList: document.querySelector("#chineseList"),
-  mobileGame: document.querySelector("#mobileGame"),
-  mobileStepText: document.querySelector("#mobileStepText"),
-  mobilePhaseText: document.querySelector("#mobilePhaseText"),
-  mobileExample: document.querySelector("#mobileExample"),
-  mobileHeading: document.querySelector("#mobileHeading"),
-  mobileChoiceHeading: document.querySelector("#mobileChoiceHeading"),
-  mobileOptions: document.querySelector("#mobileOptions"),
-  mobileFeedback: document.querySelector("#mobileFeedback"),
-  mobileNextBtn: document.querySelector("#mobileNextBtn"),
+  questionGame: document.querySelector("#questionGame"),
+  questionStepText: document.querySelector("#questionStepText"),
+  questionPhaseText: document.querySelector("#questionPhaseText"),
+  questionExample: document.querySelector("#questionExample"),
+  questionHeading: document.querySelector("#questionHeading"),
+  questionChoiceHeading: document.querySelector("#questionChoiceHeading"),
+  questionOptions: document.querySelector("#questionOptions"),
+  questionFeedback: document.querySelector("#questionFeedback"),
+  questionNextBtn: document.querySelector("#questionNextBtn"),
   itemCount: document.querySelector("#itemCount"),
   scoreText: document.querySelector("#scoreText"),
   hintText: document.querySelector("#hintText"),
@@ -1486,21 +1334,18 @@ const els = {
 
 const state = {
   round: [],
-  selected: null,
-  links: new Map(),
-  mobileChoices: new Map(),
+  englishAnswers: new Set(),
+  completed: new Set(),
+  choices: new Map(),
   mistakes: new Set(),
-  mobileReview: null,
+  review: null,
   retrying: false,
   coverageOrder: [],
   covered: new Set(),
 };
 
-const mobileLayout = window.matchMedia(MOBILE_GAME_QUERY);
 let mistakeBook = loadMistakeBook();
-let mobileTimer = 0;
-let lineFrame = 0;
-let lineTimer = 0;
+let phaseTimer = 0;
 
 function allItems() {
   return Array.isArray(window.RHETORIC_ITEMS) ? window.RHETORIC_ITEMS : [];
@@ -1653,7 +1498,8 @@ function isCoverageMode() {
 
 function renderNewRound() {
   clearRoundProgress();
-  renderRound();
+  updateScore();
+  renderQuestion();
   setHint(openingHint());
 }
 
@@ -1667,242 +1513,36 @@ function startMistakePractice(items) {
   state.round = items;
   state.retrying = true;
   renderNewRound();
-  (mobileLayout.matches ? els.mobileHeading : els.exampleList.firstElementChild).focus();
+  els.questionHeading.focus();
 }
 
 function clearRoundProgress() {
-  window.clearTimeout(mobileTimer);
-  mobileTimer = 0;
-  state.selected = null;
-  state.links.clear();
-  state.mobileChoices.clear();
+  window.clearTimeout(phaseTimer);
+  phaseTimer = 0;
+  state.englishAnswers.clear();
+  state.completed.clear();
+  state.choices.clear();
   state.mistakes.clear();
-  state.mobileReview = null;
+  state.review = null;
 }
 
 function resetRound() {
-  clearRoundProgress();
-  updateCardStates();
-  updateResults(updateScore());
-  renderMobileGame();
-  queueLineDraw();
-  setHint(isMobileGameLayout() ? "已重置本局，可以重新作答。" : "已重置本局，可以重新连线。");
-}
-
-function renderRound() {
-  const examples = shuffle(state.round);
-  const termItems = [...state.round];
-  if (state.retrying && termItems.length < MOBILE_OPTION_COUNT) {
-    const distractors = shuffle(allItems().filter(item => !state.round.includes(item)));
-    termItems.push(...distractors.slice(0, MOBILE_OPTION_COUNT - termItems.length));
-  }
-  const english = shuffle(termItems);
-  const chinese = shuffle(termItems);
-
-  replaceContents(els.exampleList, ...examples.map(renderExampleCard));
-  replaceContents(els.englishList, ...english.map((item) => renderTermCard(item, "english", item.en)));
-  replaceContents(els.chineseList, ...chinese.map((item) => renderTermCard(item, "chinese", item.cn)));
-
-  updateCardStates();
-  updateResults(updateScore());
-  renderMobileGame();
-  queueLineDraw();
-}
-
-function renderExampleCard(item) {
-  const button = createCardButton(item, "example");
-  button.classList.add("example-card");
-
-  const text = document.createElement("span");
-  text.className = "example-text";
-  text.lang = "en";
-  text.textContent = item.example;
-
-  button.append(text);
-  return button;
-}
-
-function renderTermCard(item, column, text) {
-  const button = createCardButton(item, column);
-  button.classList.add("term-card");
-  button.textContent = text;
-  button.setAttribute("aria-label", `${columnNames[column]}：${text}`);
-  return button;
-}
-
-function createCardButton(item, column) {
-  const button = document.createElement("button");
-  button.className = "card";
-  button.type = "button";
-  button.dataset.column = column;
-  button.dataset.id = item.id;
-  button.setAttribute("aria-pressed", "false");
-  return button;
-}
-
-function handleCardClick(card) {
-  const current = {
-    column: card.dataset.column,
-    id: card.dataset.id,
-    element: card,
-  };
-
-  if (!state.selected) {
-    selectCard(current);
-    return;
-  }
-
-  if (state.selected.element === card) {
-    clearSelection();
-    setHint("已取消选择。");
-    return;
-  }
-
-  if (state.selected.column === current.column) {
-    selectCard(current);
-    return;
-  }
-
-  const normalized = normalizePair(state.selected.column, current.column);
-  if (!normalized) {
-    flashWrong(card, state.selected.element);
-    clearSelection();
-    setHint("只能连接相邻两列：例文到英文，英文到中文。");
-    return;
-  }
-
-  if (state.selected.id !== current.id) {
-    const item = state.round.find(entry => entry.id === state.selected.id) ||
-      state.round.find(entry => entry.id === current.id);
-    if (item) recordMistake(item.id);
-    flashWrong(card, state.selected.element);
-    clearSelection();
-    setHint("这两个不匹配，再试一次。", "wrong");
-    return;
-  }
-
-  if (!state.round.some(item => item.id === current.id)) {
-    flashWrong(card, state.selected.element);
-    clearSelection();
-    setHint("请配对本局例文对应的术语。");
-    return;
-  }
-
-  recordLink(current.id, normalized.left, normalized.right);
-
-  const completedGroup = isComplete(current.id);
-  if (completedGroup) {
-    clearSelection();
-  } else {
-    keepEnglishSelected(current.id);
-  }
-
-  const completeCount = updateScore();
-  updateResults(completeCount);
-  queueLineDraw();
-
-  if (completeCount === state.round.length) {
-    setHint("本局已完成。", "correct");
-    els.resultHeading.focus();
-    return;
-  }
-
-  setHint(completedGroup ? "这一组完成了。" : "连对了，继续点另一侧对应卡片。", "correct");
-}
-
-function selectCard(cardState) {
-  state.selected = cardState;
-  updateCardStates();
-  setHint(nextHint(cardState.column));
-}
-
-function clearSelection() {
-  state.selected = null;
-  updateCardStates();
-}
-
-function keepEnglishSelected(id) {
-  const englishCard = els.board.querySelector(`[data-column="english"][data-id="${id}"]`);
-  if (!englishCard) {
-    clearSelection();
-    return;
-  }
-
-  state.selected = {
-    column: "english",
-    id,
-    element: englishCard,
-  };
-  updateCardStates();
-}
-
-function nextHint(column) {
-  if (column === "example") return "现在点击对应的英文修辞格。";
-  if (column === "english") return "现在可以连左侧例文，也可以连右侧中文。";
-  return "现在点击对应的英文修辞格。";
-}
-
-function normalizePair(a, b) {
-  const aIndex = columnOrder.indexOf(a);
-  const bIndex = columnOrder.indexOf(b);
-  if (aIndex < 0 || bIndex < 0 || Math.abs(aIndex - bIndex) !== 1) return null;
-
-  const left = aIndex < bIndex ? a : b;
-  const right = aIndex < bIndex ? b : a;
-  const pair = `${left}:${right}`;
-  return adjacentPairs.has(pair) ? { left, right } : null;
-}
-
-function linkKey(id, left, right) {
-  return `${id}:${left}:${right}`;
+  renderNewRound();
+  setHint("已重置本局，可以重新作答。");
 }
 
 function isComplete(id) {
-  return (
-    state.links.has(linkKey(id, "example", "english")) &&
-    state.links.has(linkKey(id, "english", "chinese"))
-  );
+  return state.completed.has(id);
 }
 
-function recordLink(id, left, right) {
-  state.links.set(linkKey(id, left, right), { id, left, right });
-  if (!isComplete(id)) return;
-
+function completeQuestion(id) {
+  state.completed.add(id);
   if (isCoverageMode() && !state.retrying) state.covered.add(id);
   const record = mistakeBook.get(id);
   if (state.retrying && record && !record.mastered && !state.mistakes.has(id)) {
     record.mastered = true;
     saveMistakeBook();
   }
-}
-
-function allCards() {
-  return els.board.querySelectorAll(".card");
-}
-
-function updateCardStates() {
-  allCards().forEach((card) => {
-    const id = card.dataset.id;
-    const column = card.dataset.column;
-    const selected = state.selected?.element === card;
-    const complete = isComplete(id);
-    const linked =
-      (column === "example" && state.links.has(linkKey(id, "example", "english"))) ||
-      (column === "english" &&
-        (state.links.has(linkKey(id, "example", "english")) ||
-          state.links.has(linkKey(id, "english", "chinese")))) ||
-      (column === "chinese" && state.links.has(linkKey(id, "english", "chinese")));
-
-    card.classList.toggle("selected", selected);
-    card.classList.toggle("linked", linked && !complete);
-    card.classList.toggle("complete", complete);
-    if (column === "example" && card.disabled !== complete) {
-      const item = state.round.find(entry => entry.id === id);
-      renderExampleText(card.querySelector(".example-text"), item, complete);
-    }
-    card.disabled = complete;
-    card.setAttribute("aria-pressed", String(selected));
-  });
 }
 
 function updateScore() {
@@ -1948,7 +1588,7 @@ function updateHarvestApples(complete, total) {
 function updateResults(complete) {
   const total = state.round.length;
   els.roundResult.hidden = !total || complete !== total ||
-    (mobileLayout.matches && Boolean(state.mobileReview));
+    Boolean(state.review);
   if (els.roundResult.hidden) return;
 
   const mistakes = state.mistakes.size;
@@ -1982,123 +1622,121 @@ function renderExampleText(element, item, showCues) {
   replaceContents(element, fragment);
 }
 
-function renderMobileGame() {
-  if (!mobileLayout.matches) return;
-
+function renderQuestion() {
   const complete = state.round.filter(item => isComplete(item.id)).length;
-  const review = state.mobileReview;
-  const item = review || currentMobileItem();
-  els.mobileGame.hidden = !item;
+  const review = state.review;
+  const item = review || currentQuestion();
+  els.questionGame.hidden = !item;
   updateResults(complete);
   if (!item) return;
 
-  els.mobileFeedback.hidden = !review;
-  els.mobileFeedback.dataset.tone = review ? "correct" : "";
-  els.mobileNextBtn.hidden = !review;
-  els.mobileChoiceHeading.hidden = Boolean(review);
-  els.mobileOptions.hidden = Boolean(review);
+  els.questionFeedback.hidden = !review;
+  els.questionFeedback.dataset.tone = review ? "correct" : "";
+  els.questionNextBtn.hidden = !review;
+  els.questionChoiceHeading.hidden = Boolean(review);
+  els.questionOptions.hidden = Boolean(review);
   if (review) {
-    els.mobileStepText.textContent = `第 ${complete} / ${state.round.length} 题`;
-    els.mobilePhaseText.textContent = "本题完成";
-    renderExampleText(els.mobileExample, review, true);
-    els.mobileExample.scrollTop = 0;
-    els.mobileOptions.textContent = "";
-    els.mobileFeedback.textContent = `${review.en} · ${review.cn}`;
-    els.mobileNextBtn.textContent = complete === state.round.length ? "查看本局结果" : "下一题";
+    els.questionStepText.textContent = `第 ${complete} / ${state.round.length} 题`;
+    els.questionPhaseText.textContent = "本题完成";
+    renderExampleText(els.questionExample, review, true);
+    els.questionExample.scrollTop = 0;
+    els.questionOptions.textContent = "";
+    els.questionFeedback.textContent = `${review.en} · ${review.cn}`;
+    els.questionNextBtn.textContent = complete === state.round.length ? "查看本局结果" : "下一题";
     return;
   }
 
-  const phase = mobilePhase(item);
+  const phase = questionPhase(item);
   const phaseText = phase === "english" ? "选择英文" : "选择中文";
-  els.mobileStepText.textContent = `第 ${complete + 1} / ${state.round.length} 题`;
-  els.mobilePhaseText.textContent = phaseText;
-  els.mobileChoiceHeading.textContent =
+  els.questionStepText.textContent = `第 ${complete + 1} / ${state.round.length} 题`;
+  els.questionPhaseText.textContent = phaseText;
+  els.questionChoiceHeading.textContent =
     phase === "english" ? "选择英文修辞格" : "选择中文修辞格";
-  if (els.mobileExample.textContent !== item.example || els.mobileExample.querySelector("mark")) {
-    renderExampleText(els.mobileExample, item, false);
-    els.mobileExample.scrollTop = 0;
+  if (els.questionExample.textContent !== item.example || els.questionExample.querySelector("mark")) {
+    renderExampleText(els.questionExample, item, false);
+    els.questionExample.scrollTop = 0;
   }
-  renderMobileOptions(item, phase);
+  renderOptions(item, phase);
 }
 
-function currentMobileItem() {
+function currentQuestion() {
   return state.round.find(item => !isComplete(item.id));
 }
 
-function mobilePhase(item) {
-  return state.links.has(linkKey(item.id, "example", "english")) ? "chinese" : "english";
+function questionPhase(item) {
+  return state.englishAnswers.has(item.id) ? "chinese" : "english";
 }
 
-function renderMobileOptions(item, phase) {
-  const choices = getMobileChoices(item, phase);
+function renderOptions(item, phase) {
+  const choices = getChoices(item, phase);
   const buttons = choices.map((choice, index) => {
     const button = document.createElement("button");
-    button.className = "mobile-option";
+    button.className = "answer-option";
     button.type = "button";
     button.dataset.id = choice.id;
     button.dataset.phase = phase;
     const letter = document.createElement("span");
     letter.className = "choice-letter fruit";
     letter.setAttribute("aria-hidden", "true");
-    letter.textContent = String.fromCharCode(65 + index);
+    letter.textContent = String(index + 1);
+    button.setAttribute("aria-keyshortcuts", String(index + 1));
     const term = document.createElement("span");
     term.textContent = phase === "english" ? choice.en : choice.cn;
     button.append(letter, term);
     return button;
   });
 
-  replaceContents(els.mobileOptions, ...buttons);
+  replaceContents(els.questionOptions, ...buttons);
 }
 
-function getMobileChoices(item, phase) {
+function getChoices(item, phase) {
   const key = `${item.id}:${phase}`;
-  if (state.mobileChoices.has(key)) return state.mobileChoices.get(key);
+  if (state.choices.has(key)) return state.choices.get(key);
 
   const distractors = shuffle(allItems().filter((candidate) => candidate.id !== item.id)).slice(
     0,
-    MOBILE_OPTION_COUNT - 1
+    OPTION_COUNT - 1
   );
   const choices = shuffle([item, ...distractors]);
-  state.mobileChoices.set(key, choices);
+  state.choices.set(key, choices);
   return choices;
 }
 
-function handleMobileOptionClick(option) {
-  if (mobileTimer || state.mobileReview) return;
+function handleOptionClick(option) {
+  if (phaseTimer || state.review) return;
 
-  const item = currentMobileItem();
-  if (!item || option.dataset.phase !== mobilePhase(item)) return;
+  const item = currentQuestion();
+  if (!item || option.dataset.phase !== questionPhase(item)) return;
 
   if (option.dataset.id !== item.id) {
     recordMistake(item.id);
     option.classList.add("wrong");
     setHint("不匹配，再试一次。", "wrong");
-    els.mobileFeedback.dataset.tone = "wrong";
-    els.mobileFeedback.textContent = "不匹配，再试一次。";
-    els.mobileFeedback.hidden = false;
+    els.questionFeedback.dataset.tone = "wrong";
+    els.questionFeedback.textContent = "不匹配，再试一次。";
+    els.questionFeedback.hidden = false;
     window.setTimeout(() => option.classList.remove("wrong"), 500);
     return;
   }
 
   option.classList.add("correct");
-  els.mobileFeedback.hidden = true;
-  if (option.dataset.phase === "english") recordLink(item.id, "example", "english");
-  else recordLink(item.id, "english", "chinese");
-  updateScore();
-  updateCardStates();
-  if (isComplete(item.id)) {
-    state.mobileReview = item;
-    renderMobileGame();
+  els.questionFeedback.hidden = true;
+  if (option.dataset.phase === "chinese") {
+    completeQuestion(item.id);
+    updateScore();
+    state.review = item;
+    renderQuestion();
     setHint("这一题完成了。", "correct");
-    els.mobileHeading.focus();
+    els.questionNextBtn.focus({ preventScroll: true });
     return;
   }
 
+  state.englishAnswers.add(item.id);
   setHint("英文选对了，现在选中文名称。", "correct");
-  mobileTimer = window.setTimeout(() => {
-    mobileTimer = 0;
-    renderMobileGame();
-    els.mobileOptions.firstElementChild?.focus({ preventScroll: true });
+  phaseTimer = window.setTimeout(() => {
+    phaseTimer = 0;
+    renderQuestion();
+    els.questionOptions.firstElementChild?.focus({ preventScroll: true });
   }, 360);
 }
 
@@ -2114,90 +1752,13 @@ function setHint(text, tone = "") {
 }
 
 function openingHint() {
-  return isMobileGameLayout() ? "先选英文修辞格。" : "先选左侧例文。";
+  return "先选英文修辞格。";
 }
 
-function isMobileGameLayout() {
-  return mobileLayout.matches;
-}
-
-function flashWrong(...cards) {
-  cards.forEach((card) => card.classList.add("wrong"));
-  window.setTimeout(() => {
-    cards.forEach((card) => card.classList.remove("wrong"));
-  }, 550);
-}
-
-function queueLineDraw() {
-  if (lineFrame || lineTimer) return;
-  lineFrame = window.requestAnimationFrame(flushLineDraw);
-  lineTimer = window.setTimeout(flushLineDraw, 80);
-}
-
-function flushLineDraw() {
-  if (lineFrame) {
-    window.cancelAnimationFrame(lineFrame);
-    lineFrame = 0;
-  }
-
-  if (lineTimer) {
-    window.clearTimeout(lineTimer);
-    lineTimer = 0;
-  }
-
-  drawLines();
-}
-
-function drawLines() {
-  const boardRect = els.board.getBoundingClientRect();
-  els.lineLayer.setAttribute("viewBox", `0 0 ${boardRect.width} ${boardRect.height}`);
-  els.lineLayer.textContent = "";
-
-  if (!boardRect.width || mobileLayout.matches) return;
-
-  const fragment = document.createDocumentFragment();
-  state.links.forEach((link) => {
-    const leftCard = els.board.querySelector(`[data-column="${link.left}"][data-id="${link.id}"]`);
-    const rightCard = els.board.querySelector(`[data-column="${link.right}"][data-id="${link.id}"]`);
-    if (!leftCard || !rightCard) return;
-
-    const start = anchorPoint(leftCard, "right", boardRect);
-    const end = anchorPoint(rightCard, "left", boardRect);
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    const curve = (end.x - start.x) * 0.55;
-
-    path.setAttribute(
-      "d",
-      `M ${start.x} ${start.y} C ${start.x + curve} ${start.y}, ${end.x - curve} ${end.y}, ${end.x} ${end.y}`
-    );
-    path.setAttribute("fill", "none");
-    path.setAttribute("stroke", "var(--success)");
-    path.setAttribute("stroke-width", "3");
-    path.setAttribute("stroke-linecap", "round");
-    fragment.appendChild(path);
-  });
-
-  els.lineLayer.appendChild(fragment);
-}
-
-function anchorPoint(card, side, boardRect) {
-  const rect = card.getBoundingClientRect();
-  return {
-    x: (side === "right" ? rect.right : rect.left) - boardRect.left,
-    y: rect.top + rect.height / 2 - boardRect.top,
-  };
-}
-
-els.board.addEventListener("click", (event) => {
-  const card = event.target.closest(".card");
-  if (!card || !els.board.contains(card)) return;
-  handleCardClick(card);
-});
-
-els.mobileOptions.addEventListener("click", (event) => {
-  const option = event.target.closest(".mobile-option");
-  if (!option || !els.mobileOptions.contains(option)) return;
-  handleMobileOptionClick(option);
+els.questionOptions.addEventListener("click", (event) => {
+  const option = event.target.closest(".answer-option");
+  if (!option || !els.questionOptions.contains(option)) return;
+  handleOptionClick(option);
 });
 
 els.shuffleBtn.addEventListener("click", startRound);
@@ -2238,45 +1799,43 @@ window.addEventListener("storage", event => {
 });
 els.nextRoundBtn.addEventListener("click", () => {
   startRound();
-  (mobileLayout.matches ? els.mobileHeading : els.exampleList.firstElementChild).focus();
+  els.questionHeading.focus();
 });
-els.mobileNextBtn.addEventListener("click", () => {
-  state.mobileReview = null;
-  renderMobileGame();
-  if (currentMobileItem()) {
+els.questionNextBtn.addEventListener("click", () => {
+  state.review = null;
+  renderQuestion();
+  if (currentQuestion()) {
     setHint(openingHint());
-    els.mobileHeading.focus();
+    els.questionHeading.focus();
   } else {
     setHint("本局已完成。");
     els.resultHeading.focus();
   }
 });
-window.addEventListener("resize", queueLineDraw);
-if (typeof mobileLayout.addEventListener === "function") {
-  mobileLayout.addEventListener("change", handleViewportChange);
-} else {
-  mobileLayout.addListener(handleViewportChange);
-}
+document.addEventListener("keydown", handleAnswerShortcut);
+function handleAnswerShortcut(event) {
+  if (event.repeat && event.key === "Enter" && event.target.closest(".question-game button, .result-actions button")) {
+    event.preventDefault();
+  }
+  if (event.defaultPrevented || event.repeat || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      els.mistakeBook.open || els.questionGame.hidden ||
+      event.target.closest(".practice-sidebar, dialog, input, select, textarea, a, [contenteditable]")) return;
 
-if ("ResizeObserver" in window) {
-  const boardObserver = new ResizeObserver(queueLineDraw);
-  boardObserver.observe(els.board);
+  if (event.key === "Enter" && !els.questionNextBtn.hidden) {
+    event.preventDefault();
+    els.questionNextBtn.click();
+  } else if (/^[1-4]$/.test(event.key) && !els.questionOptions.hidden && !phaseTimer) {
+    const option = els.questionOptions.children[Number(event.key) - 1];
+    if (!option) return;
+    event.preventDefault();
+    option.focus({ preventScroll: true });
+    option.click();
+  }
 }
 
 updateMistakeBookButton();
 startRound();
-
-function handleViewportChange() {
-  window.clearTimeout(mobileTimer);
-  mobileTimer = 0;
-  clearSelection();
-  renderMobileGame();
-  updateResults(updateScore());
-  const item = currentMobileItem();
-  setHint(!item ? "全部完成，可以随机刷新下一局。" :
-    mobileLayout.matches && mobilePhase(item) === "chinese" ? "请选择对应的中文名称。" : openingHint());
-  queueLineDraw();
-}
 
     </script>
   </body>
